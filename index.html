@@ -1,160 +1,132 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07090e">
-  <meta name="description" content="Inteligentny Dom — kompletny ekosystem Smart Home w Norwegii. Sprzedaż, profesjonalny montaż i serwis.">
-  <title>Inteligentny Dom — Smart Home Norway</title>
-  <style>
-    :root{--bg-dark:#07090e;--card-bg:#0f172a;--card-border:#1e293b;--text-main:#f8fafc;--text-muted:#94a3b8;--accent:#00d4b6;--accent-glow:rgba(0,212,182,.15)}
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg-dark);color:var(--text-main);line-height:1.6;overflow-x:hidden}
-    header{background:rgba(15,23,42,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--card-border);position:sticky;top:0;z-index:10;padding:1rem clamp(1rem,4vw,2rem);display:flex;justify-content:space-between;align-items:center}
-    .logo{font-size:clamp(1.25rem,3vw,1.8rem);font-weight:900;background:linear-gradient(135deg,#fff,var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.5px}
-    .lang-select{background:var(--card-bg);color:var(--text-main);border:1px solid var(--accent);padding:.6rem 1rem;border-radius:8px;font-weight:700;cursor:pointer}
-    .lang-select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-    .hero{text-align:center;padding:clamp(5rem,12vw,8rem) 1.25rem 5rem;background:radial-gradient(circle at top,var(--accent-glow),transparent 70%)}
-    .badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(0,212,182,.1);color:var(--accent);padding:.6rem 1.25rem;border-radius:50px;font-weight:800;font-size:.85rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:2rem;border:1px solid var(--accent)}
-    .pulse-dot{width:10px;height:10px;flex:none;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
-    @keyframes pulse{0%{transform:scale(.95);box-shadow:0 0 0 0 rgba(0,212,182,.7)}70%{transform:scale(1);box-shadow:0 0 0 10px rgba(0,212,182,0)}100%{transform:scale(.95);box-shadow:0 0 0 0 rgba(0,212,182,0)}}
-    .hero h1{font-size:clamp(2.4rem,7vw,4rem);line-height:1.1;font-weight:900;margin-bottom:1.5rem;letter-spacing:-1px}
-    .subtitle{font-size:clamp(1.1rem,3vw,1.5rem);color:var(--text-muted);max-width:800px;margin:0 auto 3rem}
-    .countdown-container{display:flex;justify-content:center;gap:1rem;margin-top:3rem;flex-wrap:wrap}
-    .countdown-card{background:var(--card-bg);padding:1.25rem 1.5rem;border-radius:16px;border:1px solid var(--card-border);min-width:110px;box-shadow:0 10px 25px -5px rgba(0,0,0,.5)}
-    .countdown-number{font-size:clamp(2rem,5vw,3rem);font-weight:800;color:var(--accent);display:block;font-variant-numeric:tabular-nums}
-    .countdown-label{font-size:.85rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;font-weight:600}
-    .container{max-width:1200px;margin:0 auto;padding:4rem 1.25rem}
-    .section-title{text-align:center;font-size:clamp(1.8rem,5vw,2.5rem);margin-bottom:3rem;font-weight:800}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2rem;margin-bottom:5rem}
-    .card{background:var(--card-bg);border-radius:20px;padding:clamp(1.5rem,4vw,3rem);border:1px solid var(--card-border);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
-    .card:hover{transform:translateY(-7px);border-color:var(--accent);box-shadow:0 20px 40px -15px rgba(0,212,182,.15)}
-    .card h3{font-size:clamp(1.4rem,3vw,1.8rem);margin-bottom:1.25rem;color:#fff;display:flex;align-items:center;gap:1rem}
-    .card p{color:var(--text-muted);font-size:1.05rem;margin-bottom:1.5rem}
-    .product-list{list-style:none;border-top:1px solid var(--card-border);padding-top:1.5rem}
-    .product-list li{color:#e2e8f0;margin-bottom:.8rem;font-weight:500;display:flex;align-items:flex-start;font-size:1rem}
-    .product-list li::before{content:"•";color:var(--accent);font-size:1.5rem;margin-right:.8rem;line-height:1.2}
-    .highlight-tag{display:inline-block;background:rgba(0,212,182,.1);color:var(--accent);padding:.3rem .8rem;border-radius:6px;font-size:.85rem;font-weight:700;margin-bottom:1rem}
-    .service-card{margin-bottom:5rem;border-color:var(--accent)}
-    .service-layout{display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
-    .service-copy{flex:1;min-width:min(100%,300px)}
-    .service-copy h3{color:var(--accent);font-size:2rem}
-    .service-copy p{color:white;font-size:1.15rem}
-    .service-list{background:var(--bg-dark);padding:2rem;border-radius:16px;border:1px solid var(--card-border)}
-    .service-list .product-list{border:0;padding:0}
-    .b2b-section{background:linear-gradient(135deg,#0f172a,#1e293b);border-radius:30px;padding:clamp(1.5rem,5vw,4rem);border:1px solid var(--accent)}
-    .b2b-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
-    .b2b-content h3{font-size:clamp(1.7rem,4vw,2.2rem);color:var(--accent);margin-bottom:1.5rem}
-    .b2b-content p{color:#cbd5e1;font-size:1.1rem;margin-bottom:1.5rem}
-    .details-box{background:var(--bg-dark);padding:2rem;border-radius:20px;border-left:5px solid var(--accent)}
-    .detail-group{margin-bottom:2rem}.detail-group:last-child{margin-bottom:0}
-    .detail-label{display:block;font-size:.85rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-muted);margin-bottom:.5rem;font-weight:700}
-    .detail-value{font-size:clamp(1.1rem,3vw,1.6rem);font-weight:800;color:white;overflow-wrap:anywhere}
-    .email{font-size:clamp(1rem,2.5vw,1.3rem);color:var(--accent);text-decoration:none}
-    .email:hover{text-decoration:underline}
-    footer{text-align:center;padding:3rem 1.25rem;color:var(--text-muted);border-top:1px solid var(--card-border);font-size:1rem}
-    @media(max-width:768px){.b2b-grid{grid-template-columns:1fr;gap:2rem}.countdown-card{min-width:calc(50% - .5rem);padding:1rem}.service-list{width:100%}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inteligentny Dom - Smart Home Norway</title>
+    <style>
+        :root {
+            --bg-dark: #07090e;
+            --card-bg: #0f172a;
+            --card-border: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #00d4b6;
+            --accent-glow: rgba(0, 212, 182, 0.15);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+        header { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--card-border); position: sticky; top: 0; z-index: 1000; padding: 1.2rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.8rem; font-weight: 900; background: linear-gradient(135deg, #fff, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.5px; }
+        .lang-select { background: var(--card-bg); color: var(--text-main); border: 1px solid var(--accent); padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 700; cursor: pointer; transition: all 0.3s ease; }
+        .lang-select:hover { background: var(--accent); color: var(--bg-dark); }
+        .hero { text-align: center; padding: 6rem 2rem 4rem 2rem; background: radial-gradient(circle at top, var(--accent-glow), transparent 70%); }
+        .badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(0, 212, 182, 0.1); color: var(--accent); padding: 0.6rem 1.5rem; border-radius: 50px; font-weight: 800; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2rem; border: 1px solid var(--accent); }
+        .pulse-dot { width: 10px; height: 10px; background-color: var(--accent); border-radius: 50%; box-shadow: 0 0 0 0 rgba(0, 212, 182, 0.7); animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 212, 182, 0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(0, 212, 182, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 212, 182, 0); } }
+        .hero h1 { font-size: 3.5rem; font-weight: 900; margin-bottom: 1.5rem; letter-spacing: -1px; }
+        .hero p.subtitle { font-size: 1.35rem; color: var(--text-muted); max-width: 820px; margin: 0 auto 3rem auto; }
+        .countdown-container { display: flex; justify-content: center; gap: 1.5rem; margin-top: 2rem; flex-wrap: wrap; }
+        .countdown-card { background: var(--card-bg); padding: 1.5rem 2rem; border-radius: 16px; border: 1px solid var(--card-border); min-width: 115px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.5); }
+        .countdown-number { font-size: 2.8rem; font-weight: 800; color: var(--accent); display: block; }
+        .countdown-label { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 3rem 2rem; }
+        .section-title { text-align: center; font-size: 2.3rem; margin-bottom: 3rem; font-weight: 800; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2rem; margin-bottom: 4rem; }
+        .card { background: var(--card-bg); border-radius: 20px; overflow: hidden; border: 1px solid var(--card-border); transition: all 0.3s ease; display: flex; flex-direction: column; }
+        .card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 20px 40px -15px rgba(0, 212, 182, 0.15); }
+        .card-image-container { width: 100%; height: 220px; overflow: hidden; background-color: var(--bg-dark); position: relative; }
+        .card-image-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .card:hover .card-image-container img { transform: scale(1.08); }
+        .card-content { padding: 2.5rem; display: flex; flex-direction: column; flex-grow: 1; }
+        .card h3 { font-size: 1.6rem; margin-bottom: 1rem; color: white; }
+        .card p { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 1.5rem; }
+        .product-list { list-style: none; border-top: 1px solid var(--card-border); padding-top: 1.2rem; margin-top: auto; }
+        .product-list li { color: #e2e8f0; margin-bottom: 0.7rem; font-weight: 500; display: flex; align-items: flex-start; font-size: 0.98rem; }
+        .product-list li::before { content: "▪"; color: var(--accent); font-size: 1.2rem; margin-right: 0.7rem; line-height: 1.2; }
+        .highlight-tag { display: inline-block; background: rgba(0, 212, 182, 0.1); color: var(--accent); padding: 0.3rem 0.8rem; border-radius: 6px; font-size: 0.8rem; font-weight: 700; margin-bottom: 1rem; text-transform: uppercase; }
+        .b2b-section { background: linear-gradient(135deg, #0f172a, #1e293b); border-radius: 24px; padding: 3.5rem; border: 1px solid var(--accent); }
+        .b2b-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
+        .b2b-content h3 { font-size: 2rem; color: var(--accent); margin-bottom: 1.2rem; }
+        .b2b-content p { color: #cbd5e1; font-size: 1.1rem; margin-bottom: 1.5rem; }
+        .details-box { background: var(--bg-dark); padding: 2rem; border-radius: 16px; border-left: 5px solid var(--accent); }
+        .detail-group { margin-bottom: 1.8rem; }
+        .detail-group:last-child { margin-bottom: 0; }
+        .detail-label { display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.2px; color: var(--text-muted); margin-bottom: 0.4rem; font-weight: 700; }
+        .detail-value { font-size: 1.45rem; font-weight: 800; color: white; word-break: break-all; text-decoration: none; }
+        footer { text-align: center; padding: 3rem 2rem; color: var(--text-muted); border-top: 1px solid var(--card-border); font-size: 0.95rem; }
+        @media (max-width: 968px) { .hero h1 { font-size: 2.3rem; } .b2b-grid { grid-template-columns: 1fr; gap: 2rem; } .b2b-section { padding: 2rem; } .countdown-container { gap: 0.8rem; } .countdown-card { min-width: 72px; padding: 1rem; } .countdown-number { font-size: 1.8rem; } }
+    </style>
 </head>
 <body>
-  <header>
+<header>
     <div class="logo">Inteligentny Dom</div>
-    <label class="visually-hidden" for="langSwitcher">Język / Language / Språk</label>
-    <select class="lang-select" id="langSwitcher" aria-label="Wybierz język">
-      <option value="pl">PL</option><option value="en">EN</option><option value="no">NO</option>
-    </select>
-  </header>
-  <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="badge"><span class="pulse-dot" aria-hidden="true"></span><span data-key="badge_text">Wkrótce Otwarcie • Magazyn w Norwegii</span></div>
-      <h1 id="hero-title" data-key="hero_title">Kompletny Ekosystem Smart Home</h1>
-      <p class="subtitle" data-key="hero_subtitle">Od flagowej centrali Homey Pro, przez zaawansowane bezpieczeństwo i zarządzanie energią, aż po profesjonalny montaż i serwis.</p>
-      <div class="countdown-container" aria-label="Odliczanie do otwarcia">
+    <div><select class="lang-select" id="langSwitcher" onchange="switchLanguage(this.value)"><option value="pl">PL</option><option value="en">EN</option><option value="no">NO</option></select></div>
+</header>
+<div class="hero">
+    <div class="badge"><div class="pulse-dot"></div><span data-key="badge_text">Otwarcie po Nowym Roku (2027) • Własny Magazyn w Norwegii</span></div>
+    <h1 data-key="hero_title">Kompletny Ekosystem Smart Home</h1>
+    <p class="subtitle" data-key="hero_subtitle">Od flagowej centrali Homey Pro (2026), przez pełną ochronę, kamery, zamki, rolety, oświetlenie i monitoring prądu, aż po profesjonalny montaż i serwis.</p>
+    <div class="countdown-container">
         <div class="countdown-card"><span class="countdown-number" id="days">00</span><span class="countdown-label" data-key="time_days">Dni</span></div>
         <div class="countdown-card"><span class="countdown-number" id="hours">00</span><span class="countdown-label" data-key="time_hours">Godziny</span></div>
         <div class="countdown-card"><span class="countdown-number" id="minutes">00</span><span class="countdown-label" data-key="time_minutes">Minuty</span></div>
         <div class="countdown-card"><span class="countdown-number" id="seconds">00</span><span class="countdown-label" data-key="time_seconds">Sekundy</span></div>
-      </div>
-    </section>
-    <div class="container">
-      <section aria-labelledby="offer-title">
-        <h2 class="section-title" id="offer-title" data-key="section_offer_title">Nasza Oferta i Dystrybuowane Marki</h2>
-        <div class="grid">
-          <article class="card">
-            <span class="highlight-tag" data-key="tag_brain">Mózg Systemu</span>
-            <h3 data-key="card1_title">Centrala Homey Pro</h3>
-            <p data-key="card1_desc">Obsługa 8 technologii bezprzewodowych w jednej aplikacji. Pełna automatyzacja lokalna bez zależności od chmury.</p>
-            <ul class="product-list"><li>Homey Pro (Early 2023)</li><li>Homey Bridge (Satellite Mode)</li><li>Homey Ethernet Adapter</li><li>Homey Energy Dongle (AMS/P1)</li></ul>
-          </article>
-          <article class="card">
-            <span class="highlight-tag" data-key="tag_security">Bezpieczeństwo i Dostęp</span>
-            <h3 data-key="card2_title">Monitoring i Zamki</h3>
-            <p data-key="card2_desc">Kompleksowa ochrona mienia i kontrola dostępu dopasowana do skandynawskich standardów budowlanych.</p>
-            <ul class="product-list"><li>Nimly Touch Pro (Zamek Zigbee)</li><li>Aqara Smart Lock U200 (Matter)</li><li>Reolink Argus 4 Pro &amp; Doorbell</li><li>frient Intelligent Smoke Alarm</li><li>Czujniki zalania i zawory wody</li></ul>
-          </article>
-          <article class="card">
-            <span class="highlight-tag" data-key="tag_energy">Zarządzanie Energią</span>
-            <h3 data-key="card3_title">Oszczędność i Klimat</h3>
-            <p data-key="card3_desc">Inteligentne taryfy prądu. Automatyczne sterowanie ogrzewaniem i odbiornikami dużej mocy.</p>
-            <ul class="product-list"><li>Tibber Pulse / frient HAN Reader</li><li>Shelly Pro 3EM (Pomiar 3-fazowy)</li><li>Heatit Z-TRM6 (Termostaty)</li><li>Fibaro Roller Shutter / Shelly 2PM</li><li>Inteligentne gniazdka z pomiarem</li></ul>
-          </article>
-        </div>
-      </section>
-      <section class="card service-card" aria-labelledby="service-title">
-        <div class="service-layout">
-          <div class="service-copy">
-            <span class="highlight-tag" style="background:var(--accent);color:var(--bg-dark)">VIP SERVICE</span>
-            <h3 id="service-title" data-key="service_title">Profesjonalny Montaż i Serwis</h3>
-            <p data-key="service_desc">Nie zostawiamy klienta z pudełkiem. Zapewniamy pełne wdrożenie systemowe, montaż fizyczny urządzeń oraz lokalne wsparcie gwarancyjne i pogwarancyjne na terenie Norwegii.</p>
-          </div>
-          <div class="service-list"><ul class="product-list"><li data-key="serv_1">Certyfikowane instalacje elektryczne</li><li data-key="serv_2">Konfiguracja zaawansowanych scen Homey Flows</li><li data-key="serv_3">Szybki serwis wymienny z lokalnego magazynu</li></ul></div>
-        </div>
-      </section>
-      <section class="b2b-section" aria-labelledby="b2b-title">
-        <div class="b2b-grid">
-          <div class="b2b-content">
-            <span class="highlight-tag" style="background:white;color:var(--bg-dark)">B2B PARTNERSHIP</span>
-            <h3 id="b2b-title" data-key="b2b_title">Dla Producentów i Dystrybutorów</h3>
-            <p data-key="b2b_desc">Tworzymy silny kanał zbytu dla wiodących marek smart home w Norwegii. Posiadamy własny magazyn oraz własny zespół techniczny, co drastycznie redukuje wskaźnik zwrotów towaru wynikający z błędów konfiguracji.</p>
-            <p data-key="b2b_invite">Zapraszamy do kontaktu działy B2B oraz PR w celu dostarczenia jednostek testowych (demo units) przed naszym oficjalnym otwarciem.</p>
-          </div>
-          <div class="details-box">
-            <div class="detail-group"><span class="detail-label">Organisasjonsnummer</span><span class="detail-value">999 888 777 MVA</span></div>
-            <div class="detail-group"><span class="detail-label" data-key="label_email">Kontakt B2B / Magazyn</span><a class="detail-value email" href="mailto:kontakt@inteligentnydom.no">kontakt@inteligentnydom.no</a></div>
-          </div>
-        </div>
-      </section>
     </div>
-  </main>
-  <footer><p>&copy; 2026 Inteligentny Dom AS. Wszelkie prawa zastrzeżone.</p></footer>
-  <script>
-    // Countdown to January 1, 2027.
-    const openingDate = new Date('2027-01-01T00:00:00+01:00').getTime();
-    const countdown = document.querySelector('.countdown-container');
-    function updateTimer(){
-      const distance=openingDate-Date.now();
-      if(distance<0){countdown.innerHTML='<h2 style="color:var(--accent)">SKLEP OTWARTY! ZAPRASZAMY NA ZAKUPY.</h2>';return}
-      document.getElementById('days').textContent=String(Math.floor(distance/86400000)).padStart(2,'0');
-      document.getElementById('hours').textContent=String(Math.floor(distance%86400000/3600000)).padStart(2,'0');
-      document.getElementById('minutes').textContent=String(Math.floor(distance%3600000/60000)).padStart(2,'0');
-      document.getElementById('seconds').textContent=String(Math.floor(distance%60000/1000)).padStart(2,'0');
+</div>
+<div class="container">
+    <h2 class="section-title" data-key="section_offer_title">Pełny Wachlarz Systemów i Akcesoriów</h2>
+    <div class="grid">
+        <div class="card"><div class="card-image-container"><img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=800&q=80" alt="Centrala Smart Home Hub"></div><div class="card-content"><span class="highlight-tag" data-key="tag_brain">Mózg Systemu • Athom</span><h3 data-key="card1_title">Ekosystem Homey Pro (2026)</h3><p data-key="card1_desc">Obsługa 8 technologii bezprzewodowych (Matter, Thread, Zigbee, Z-Wave, Wi-Fi, BLE, 433 MHz, IR) w jednej aplikacji bez abonamentu.</p><ul class="product-list"><li>Homey Pro (Najnowsza generacja 2026)</li><li>Homey Pro mini &amp; Homey Bridge (Satellite)</li><li>Homey Portal (Panel dotykowy z pierścieniem)</li><li>Homey Pro Ethernet Adapter</li><li>Homey Energy Dongle (AMS / P1)</li></ul></div></div>
+        <div class="card"><div class="card-image-container"><img src="https://images.unsplash.com/photo-1563201529-e85497491039?auto=format&fit=crop&w=800&q=80" alt="Inteligentny zamek do drzwi"></div><div class="card-content"><span class="highlight-tag" data-key="tag_locks">Kontrola Dostępu</span><h3 data-key="card2_title">Inteligentne Zamki do Drzwi</h3><p data-key="card2_desc">Bezkluczowy dostęp dopasowany do skandynawskich drzwi wejściowych oraz tarasowych (kod PIN, odcisk palca, Apple Home Key).</p><ul class="product-list"><li>Nimly Touch Pro (Norweski zamek Zigbee)</li><li>Yale Doorman L3S &amp; Linus L2</li><li>Aqara Smart Lock U200 (Matter / Thread)</li><li>Tedee PRO / GO</li><li>Secuyou Smart Lock (Drzwi tarasowe)</li></ul></div></div>
+        <div class="card"><div class="card-image-container"><img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80" alt="Kamery monitoringu i czujniki bezpieczeństwa"></div><div class="card-content"><span class="highlight-tag" data-key="tag_security">Ochrona i Monitoring</span><h3 data-key="card3_title">Kamery, Alarm i Czujniki</h3><p data-key="card3_desc">Podgląd na żywo, wykrywanie obecności oraz pełna ochrona przeciwpożarowa i przeciwzalaniowa domu.</p><ul class="product-list"><li>Kamery Reolink (Argus 4 Pro, E1, Video Doorbell)</li><li>Eufy Security, Aqara G3/G5 Pro, Unifi Protect</li><li>Radary obecności Aqara FP2 &amp; czujniki ruchu/okien</li><li>frient Smoke Alarm (Certyfikowane czujniki dymu)</li><li>Czujniki zalania + zawory wody (Aqara T1 / Popp)</li></ul></div></div>
+        <div class="card"><div class="card-image-container"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=800&q=80" alt="Zarządzanie energią i termostaty"></div><div class="card-content"><span class="highlight-tag" data-key="tag_energy">Monitoring Prądu i Klimat</span><h3 data-key="card4_title">Zarządzanie Energią (AMS / HAN)</h3><p data-key="card4_desc">Automatyczne oszczędzanie przy dynamicznych taryfach Nord Pool i kontrola szczytowego zużycia mocy.</p><ul class="product-list"><li>Czytniki liczników AMS: frient HAN &amp; Tibber Pulse</li><li>Shelly Pro 3EM (3-fazowy pomiar w rozdzielnicy)</li><li>Termostaty podłogowe Heatit Z-TRM6 &amp; Namron</li><li>Przekaźniki bojlerów i ładowarki EV (Easee / Zaptec)</li><li>Smart kontakty z pomiarem (Fibaro Wall Plug, Eve)</li></ul></div></div>
+        <div class="card"><div class="card-image-container"><img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=800&q=80" alt="Sterowanie oświetleniem i roletami"></div><div class="card-content"><span class="highlight-tag" data-key="tag_comfort">Komfort i Automatyka</span><h3 data-key="card5_title">Sterowanie Roletami i Światłem</h3><p data-key="card5_desc">Płynne sceny świetlne i automatyczne osłony okienne reagujące na słońce, porę dnia i obecność domowników.</p><ul class="product-list"><li>Sterowniki rolet: Fibaro Roller Shutter 4 &amp; Shelly 2PM</li><li>Napędy bezprzewodowe: Aqara E1 &amp; Eve MotionBlinds</li><li>Ściemniacze pod puszki norweskie: Plejd &amp; Namron</li><li>Oświetlenie Philips Hue &amp; taśmy LED Govee</li><li>Klawiatury ścienne i przyciski scen (Ring / frient)</li></ul></div></div>
+        <div class="card" style="border-color: var(--accent);"><div class="card-image-container"><img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" alt="Profesjonalny montaż i serwis techniczny"></div><div class="card-content"><span class="highlight-tag" style="background: var(--accent); color: var(--bg-dark);" data-key="tag_service">Wsparcie w Norwegii</span><h3 data-key="service_title" style="color: var(--accent);">Profesjonalny Montaż i Serwis</h3><p data-key="service_desc">Kompleksowa obsługa od projektu i fizycznej instalacji u klienta po serwis gwarancyjny i pogwarancyjny.</p><ul class="product-list"><li data-key="serv_1">Montaż zamków, kamer, rolet i automatyki</li><li data-key="serv_2">Programowanie zaawansowanych scen Homey Flows</li><li data-key="serv_3">Szybki serwis i wymiana z własnego magazynu</li><li data-key="serv_4">Wsparcie techniczne dla klientów indywidualnych i firm</li></ul></div></div>
+    </div>
+    <div class="b2b-section"><div class="b2b-grid"><div class="b2b-content"><span class="highlight-tag" style="background: white; color: var(--bg-dark);">B2B PARTNERSHIP • NORWAY</span><h3 data-key="b2b_title">Dla Producentów i Dystrybutorów</h3><p data-key="b2b_desc">Budujemy silny kanał sprzedaży e-commerce dla wiodących marek smart home w Norwegii.Dysponujemy własnym magazynem oraz własnym zespołem montażowo-serwisowym, co gwarantuje prawidłowe wdrożenie i minimalizuje zwroty produktów.</p><p data-key="b2b_invite">Zapraszamy do kontaktu działy B2B oraz PR w sprawie współpracy hurtowej oraz dostarczenia egzemplarzy testowych (demo units) do produkcji materiałów wideo przed otwarciem sklepu.</p></div><div class="details-box"><div class="detail-group"><span class="detail-label">Organisasjonsnummer</span><span class="detail-value" data-key="org_status">Wkrótce</span></div><div class="detail-group"><span class="detail-label" data-key="label_email">Kontakt B2B / Magazyn</span><a href="mailto:mr.sulik098@gmail.com" class="detail-value" style="color: var(--accent);">mr.sulik098@gmail.com</a></div></div></div></div>
+</div>
+<footer><p>&copy; 2026–2027 Inteligentny Dom • Smart Home Norway. Wszelkie prawa zastrzeżone.</p></footer>
+<script>
+    const openingDate = new Date('January 1, 2027 00:00:00').getTime();
+    function updateTimer() {
+        const now = new Date().getTime();
+        const distance = openingDate - now;
+        if (distance < 0) {
+            document.querySelector('.countdown-container').innerHTML = '<h2 style="color: var(--accent);">SKLEP OTWARTY!</h2>';
+            return;
+        }
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        document.getElementById('days').textContent = String(days).padStart(2, '0');
+        document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
     }
-    updateTimer();setInterval(updateTimer,1000);
-    const translations={
-      pl:{badge_text:'Wkrótce Otwarcie • Magazyn w Norwegii',hero_title:'Kompletny Ekosystem Smart Home',hero_subtitle:'Od flagowej centrali Homey Pro, przez zaawansowane bezpieczeństwo i zarządzanie energią, aż po profesjonalny montaż i serwis.',time_days:'Dni',time_hours:'Godziny',time_minutes:'Minuty',time_seconds:'Sekundy',section_offer_title:'Nasza Oferta i Dystrybuowane Marki',tag_brain:'Mózg Systemu',card1_title:'Centrala Homey Pro',card1_desc:'Obsługa 8 technologii bezprzewodowych w jednej aplikacji. Pełna automatyzacja lokalna bez zależności od chmury.',tag_security:'Bezpieczeństwo i Dostęp',card2_title:'Monitoring i Zamki',card2_desc:'Kompleksowa ochrona mienia i kontrola dostępu dopasowana do skandynawskich standardów budowlanych.',tag_energy:'Zarządzanie Energią',card3_title:'Oszczędność i Klimat',card3_desc:'Inteligentne taryfy prądu. Automatyczne sterowanie ogrzewaniem i odbiornikami dużej mocy.',service_title:'Profesjonalny Montaż i Serwis',service_desc:'Nie zostawiamy klienta z pudełkiem. Zapewniamy pełne wdrożenie systemowe, montaż fizyczny urządzeń oraz lokalne wsparcie gwarancyjne i pogwarancyjne na terenie Norwegii.',serv_1:'Certyfikowane instalacje elektryczne',serv_2:'Konfiguracja zaawansowanych scen Homey Flows',serv_3:'Szybki serwis wymienny z lokalnego magazynu',b2b_title:'Dla Producentów i Dystrybutorów',b2b_desc:'Tworzymy silny kanał zbytu dla wiodących marek smart home w Norwegii. Posiadamy własny magazyn oraz własny zespół techniczny, co drastycznie redukuje wskaźnik zwrotów towaru wynikający z błędów konfiguracji.',b2b_invite:'Zapraszamy do kontaktu działy B2B oraz PR w celu dostarczenia jednostek testowych (demo units) przed naszym oficjalnym otwarciem.',label_email:'Kontakt B2B / Magazyn',open_message:'SKLEP OTWARTY! ZAPRASZAMY NA ZAKUPY.'},
-      en:{badge_text:'Launching Soon • Local Warehouse Norway',hero_title:'Complete Smart Home Ecosystem',hero_subtitle:'From the flagship Homey Pro hub to advanced security, energy management, professional installation, and service.',time_days:'Days',time_hours:'Hours',time_minutes:'Minutes',time_seconds:'Seconds',section_offer_title:'Our Assortment & Distributed Brands',tag_brain:'System Brain',card1_title:'Homey Pro Hub',card1_desc:'Supporting 8 wireless technologies in a single app. Full local automation with zero cloud dependency.',tag_security:'Security & Access',card2_title:'Monitoring & Locks',card2_desc:'Comprehensive property protection and access control tailored to Scandinavian building standards.',tag_energy:'Energy Management',card3_title:'Savings & Climate',card3_desc:'Smart electricity tariffs. Automatic control of heating and high-load appliances.',service_title:'Professional Installation & Service',service_desc:"We don't just ship boxes. We provide full system deployment, physical device installation, and local warranty and after-sales support across Norway.",serv_1:'Certified electrical installations',serv_2:'Configuration of advanced Homey Flows',serv_3:'Rapid replacement service from local stock',b2b_title:'For Manufacturers & Distributors',b2b_desc:'We build a strong sales channel for leading smart home brands in Norway. With our own warehouse and technical team, we drastically reduce product return rates caused by configuration errors.',b2b_invite:'We invite B2B and PR departments to contact us for supplying demo units ahead of our grand opening.',label_email:'B2B Contact / Warehouse',open_message:'THE STORE IS OPEN! COME ON IN.'},
-      no:{badge_text:'Åpner Snart • Eget Lager i Norge',hero_title:'Komplett Smarthus Økosystem',hero_subtitle:'Fra flaggskipet Homey Pro-sentralen til avansert sikkerhet, energistyring, profesjonell installasjon og service.',time_days:'Dager',time_hours:'Timer',time_minutes:'Minutter',time_seconds:'Sekunder',section_offer_title:'Vårt Sortiment og Distribuerte Merkevarer',tag_brain:'Systemets Hjerne',card1_title:'Homey Pro Sentral',card1_desc:'Støtter 8 trådløse teknologier i én app. Full lokal automatisering uten skyavhengighet.',tag_security:'Sikkerhet og Tilgang',card2_title:'Overvåking og Låser',card2_desc:'Omfattende eiendomsbeskyttelse og adgangskontroll tilpasset skandinavisk byggestandard.',tag_energy:'Energi og Klima',card3_title:'Strømsparing og Klima',card3_desc:'Smarte strømtariffer. Automatisk styring av oppvarming og laster med høyt strømforbruk.',service_title:'Profesjonell Installasjon og Service',service_desc:'Vi leverer mer enn bare esker. Vi sørger for komplett systemimplementering, fysisk montering og lokal garanti- og ettersalgsservice i hele Norge.',serv_1:'Sertifiserte elektroinstallasjoner',serv_2:'Konfigurasjon av avanserte Homey Flows',serv_3:'Rask bytteservice fra eget varelager',b2b_title:'For Produsenter og Distributører',b2b_desc:'Vi bygger en sterk salgskanal for ledende smarthusmerker i Norge. Med eget varelager og teknisk team reduserer vi drastisk returandelen som skyldes konfigurasjonsfeil.',b2b_invite:'Vi inviterer B2B- og PR-avdelinger til å kontakte oss for levering av demo-enheter før vår offisielle åpning.',label_email:'B2B Kontakt / Lager',open_message:'BUTIKKEN ER ÅPEN! VELKOMMEN.'}
+    setInterval(updateTimer, 1000);
+    updateTimer();
+    const translations = {
+        pl: {
+            badge_text: "Otwarcie po Nowym Roku (2027) • Własny Magazyn w Norwegii", hero_title: "Kompletny Ekosystem Smart Home", hero_subtitle: "Od flagowej centrali Homey Pro (2026), przez pełną ochronę, kamery, zamki, rolety, oświetlenie i monitoring prądu, aż po profesjonalny montaż i serwis.", time_days: "Dni", time_hours: "Godziny", time_minutes: "Minuty", time_seconds: "Sekundy", section_offer_title: "Pełny Wachlarz Systemów i Akcesoriów", tag_brain: "Mózg Systemu • Athom", card1_title: "Ekosystem Homey Pro (2026)", card1_desc: "Obsługa 8 technologii bezprzewodowych (Matter, Thread, Zigbee, Z-Wave, Wi-Fi, BLE, 433 MHz, IR) w jednej aplikacji bez abonamentu.", tag_locks: "Kontrola Dostępu", card2_title: "Inteligentne Zamki do Drzwi", card2_desc: "Bezkluczowy dostęp dopasowany do skandynawskich drzwi wejściowych oraz tarasowych (kod PIN, odcisk palca, Apple Home Key).", tag_security: "Ochrona i Monitoring", card3_title: "Kamery, Alarm i Czujniki", card3_desc: "Podgląd na żywo, wykrywanie obecności oraz pełna ochrona przeciwpożarowa i przeciwzalaniowa domu.", tag_energy: "Monitoring Prądu i Klimat", card4_title: "Zarządzanie Energią (AMS / HAN)", card4_desc: "Automatyczne oszczędzanie przy dynamicznych taryfach Nord Pool i kontrola szczytowego zużycia mocy.", tag_comfort: "Komfort i Automatyka", card5_title: "Sterowanie Roletami i Światłem", card5_desc: "Płynne sceny świetlne i automatyczne osłony okienne reagujące na słońce, porę dnia i obecność domowników.", tag_service: "Wsparcie w Norwegii", service_title: "Profesjonalny Montaż i Serwis", service_desc: "Kompleksowa obsługa od projektu i fizycznej instalacji u klienta po serwis gwarancyjny i pogwarancyjny.", serv_1: "Montaż zamków, kamer, rolet i automatyki", serv_2: "Programowanie zaawansowanych scen Homey Flows", serv_3: "Szybki serwis i wymiana z własnego magazynu", serv_4: "Wsparcie techniczne dla klientów indywidualnych i firm", b2b_title: "Dla Producentów i Dystrybutorów", b2b_desc: "Budujemy silny kanał sprzedaży e-commerce dla wiodących marek smart home w Norwegii.Dysponujemy własnym magazynem oraz własnym zespołem montażowo-serwisowym, co gwarantuje prawidłowe wdrożenie i minimalizuje zwroty produktów.", b2b_invite: "Zapraszamy do kontaktu działy B2B oraz PR w sprawie współpracy hurtowej oraz dostarczenia egzemplarzy testowych (demo units) do produkcji materiałów wideo przed otwarciem sklepu.", org_status: "Wkrótce", label_email: "Kontakt B2B / Magazyn"
+        },
+        en: {
+            badge_text: "Opening After New Year (2027) • Local Warehouse in Norway", hero_title: "Complete Smart Home Ecosystem", hero_subtitle: "From the flagship Homey Pro (2026) hub to security, cameras, smart locks, blinds, lighting, and energy monitoring, backed by professional installation and service.", time_days: "Days", time_hours: "Hours", time_minutes: "Minutes", time_seconds: "Seconds", section_offer_title: "Full Range of Systems & Accessories", tag_brain: "System Brain • Athom", card1_title: "Homey Pro Ecosystem (2026)", card1_desc: "Supporting 8 wireless technologies (Matter, Thread, Zigbee, Z-Wave, Wi-Fi, BLE, 433 MHz, IR) in one subscription-free app.", tag_locks: "Access Control", card2_title: "Smart Door Locks", card2_desc: "Keyless entry tailored for Scandinavian front and patio doors (PIN code, fingerprint, Apple Home Key).", tag_security: "Security & Surveillance", card3_title: "Cameras, Alarm & Sensors", card3_desc: "Live video streaming, mmWave presence detection, plus full fire and water-leak protection.", tag_energy: "Power Monitoring & Climate", card4_title: "Energy Management (AMS / HAN)", card4_desc: "Automated savings using dynamic Nord Pool electricity tariffs and peak-load power control.", tag_comfort: "Comfort & Automation", card5_title: "Blinds & Smart Lighting Control", card5_desc: "Smooth lighting scenes and automated window shades reacting to sunlight, time of day, and occupancy.", tag_service: "Support in Norway", service_title: "Professional Installation & Service", service_desc: "End-to-end service from system planning and on-site installation to warranty and after-sales support.", serv_1: "Installation of smart locks, cameras, blinds & relays", serv_2: "Configuration of advanced Homey Flows automations", serv_3: "Fast warranty replacement from our local warehouse", serv_4: "Dedicated technical support for homes & businesses", b2b_title: "For Manufacturers & Distributors", b2b_desc: "We are building a strong e-commerce sales channel for leading smart home brands in Norway.With our own warehouse and in-house installation & service team, we ensure smooth deployment and minimize product returns.", b2b_invite: "We welcome B2B and PR inquiries regarding wholesale partnerships and demo units for our upcoming showcase video production ahead of launch.", org_status: "Coming Soon", label_email: "B2B Contact / Warehouse"
+        },
+        no: {
+            badge_text: "Åpner etter nyttår (2027) • Eget lager i Norge", hero_title: "Komplett Smarthus Økosystem", hero_subtitle: "Fra flaggskipet Homey Pro (2026) til sikkerhet, kameraer, smartlåser, solskjerming, belysning og strømovervåking – inkludert profesjonell montering og service.", time_days: "Dager", time_hours: "Timer", time_minutes: "Minutter", time_seconds: "Sekunder", section_offer_title: "Fullt Utvalg av Systemer og Tilbehør", tag_brain: "Systemets Hjerne • Athom", card1_title: "Homey Pro Økosystem (2026)", card1_desc: "Støtter 8 trådløse teknologier (Matter, Thread, Zigbee, Z-Wave, Wi-Fi, BLE, 433 MHz, IR) i én app uten abonnement.", tag_locks: "Adgangskontroll", card2_title: "Smarte Dørlåser", card2_desc: "Nøkkelfri adgang tilpasset skandinaviske ytterdører og terrassedører (PIN-kode, fingeravtrykk, Apple Home Key).", tag_security: "Sikkerhet og Overvåking", card3_title: "Kameraer, Alarm og Sensorer", card3_desc: "Direkte videostrømming, tilstedeværelsessensorer samt full brann- og vannlekkasjesikring.", tag_energy: "Strømovervåking og Klima", card4_title: "Energistyring (AMS / HAN)", card4_desc: "Automatisk strømsparing basert på Nord Pool-priser og kontroll av effekttariff.", tag_comfort: "Komfort og Automasjon", card5_title: "Styring av Solskjerming og Lys", card5_desc: "Sømløse lysscener og automatiske gardiner/persienner styrt etter sol, tid på døgnet og tilstedeværelse.", tag_service: "Support i Norge", service_title: "Profesjonell Montering og Service", service_desc: "Komplett oppfølging fra planlegging og fysisk montering hos kunde til garanti- og ettersalgsservice.", serv_1: "Montering av smartlåser, kameraer, solskjerming og releer", serv_2: "Oppsett av avanserte Homey Flows-automasjoner", serv_3: "Rask service og bytte fra eget varelager i Norge", serv_4: "Teknisk brukerstøtte for privatkunder og bedrifter", b2b_title: "For Produsenter og Distributører", b2b_desc: "Vi bygger en sterk netthandelskanal for ledende smarthusmerker i Norge.Med eget varelager og eget monterings- og serviceteam sikrer vi riktig installasjon og minimerer returer.", b2b_invite: "Vi inviterer B2B- og PR-avdelinger til å ta kontakt angående engrosavtaler og demo-enheter for videoproduksjon før åpning.", org_status: "Kommer snart", label_email: "Kontakt B2B / Lager"
+        }
     };
-    function switchLanguage(lang){
-      const dictionary=translations[lang];if(!dictionary)return;
-      document.documentElement.lang=lang;
-      document.querySelectorAll('[data-key]').forEach(element=>{const value=dictionary[element.dataset.key];if(value)element.textContent=value});
-      const openMessage=dictionary.open_message;
-      if(Date.now()>=openingDate)countdown.querySelector('h2').textContent=openMessage;
+    function switchLanguage(lang) {
+        document.querySelectorAll('[data-key]').forEach(elem => {
+            const key = elem.getAttribute('data-key');
+            if (translations[lang] && translations[lang][key]) {
+                elem.textContent = translations[lang][key];
+            }
+        });
     }
-    document.getElementById('langSwitcher').addEventListener('change',event=>switchLanguage(event.target.value));
-  </script>
+</script>
 </body>
 </html>
